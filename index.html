@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CalmSpace | Student Mental Support</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main id="top" class="page-shell">
+        <nav class="site-nav" aria-label="Main navigation">
+            <a class="brand" href="#top" aria-label="CalmSpace home">
+                <span class="brand-mark">C</span>
+                <span>CalmSpace</span>
+            </a>
+            <div class="nav-links">
+                <a href="#check-in">Check-In</a>
+                <a href="#tools">Tools</a>
+                <a href="#breathing">Breathing</a>
+                <a href="#journal">Journal</a>
+                <a href="#peer-support">Peer Support</a>
+                <a href="#help">Find Help</a>
+            </div>
+        </nav>
+
+        <section class="hero">
+            <div class="hero-copy">
+                <p class="eyebrow">Student mental support hub</p>
+                <h1>A calmer place to check in, reset, and feel less alone.</h1>
+                <p class="hero-text">CalmSpace helps students name what they are feeling, find quick coping tools, and connect with safe support without pressure or public profiles.</p>
+                <div class="hero-actions">
+                    <a class="button primary" href="#check-in">Start a Check-In</a>
+                    <a class="button secondary" href="#tools">View Quick Tools</a>
+                </div>
+            </div>
+        </section>
+
+        <section id="check-in" class="check-card" aria-labelledby="check-title">
+            <div class="check-header">
+                <div>
+                    <p class="section-label">Today's Check-In</p>
+                    <h2 id="check-title">How are you feeling?</h2>
+                </div>
+                <span class="privacy-pill">Private</span>
+            </div>
+            <div class="mood-grid">
+                <button type="button" data-mood="stressed">Stressed</button>
+                <button type="button" data-mood="anxious">Anxious</button>
+                <button type="button" data-mood="tired">Tired</button>
+                <button type="button" data-mood="lonely">Lonely</button>
+                <button type="button" data-mood="okay">Okay</button>
+            </div>
+            <div class="check-actions">
+                <p id="selected-mood" class="selected-mood">No mood selected yet.</p>
+                <button id="reset-check-in" class="reset-button" type="button">Reset</button>
+            </div>
+            <div class="suggestion-card" aria-live="polite">
+                <p>Suggested next step</p>
+                <h3 id="recommendation-title">Try a 2-minute breathing reset.</h3>
+                <p id="recommendation-text">Choose a mood above to get a support suggestion.</p>
+            </div>
+        </section>
+
+        <section id="tools" class="tools-section" aria-labelledby="tools-title">
+            <div>
+                <p class="eyebrow">Quick tools</p>
+                <h2 id="tools-title">Small actions for stressful days.</h2>
+            </div>
+            <div class="tool-grid">
+                <article>
+                    <h3>2-Minute Breathing</h3>
+                    <p>A short reset for stressful moments between classes.</p>
+                </article>
+                <article>
+                    <h3>Journal Prompt</h3>
+                    <p>Write one honest sentence about what feels heavy today.</p>
+                </article>
+                <article>
+                    <h3>Study Break Timer</h3>
+                    <p>Pause, stretch, and return with a clearer head.</p>
+                </article>
+            </div>
+        </section>
+
+
+
+        <section id="breathing" class="breathing-section" aria-labelledby="breathing-title">
+            <div class="breathing-copy">
+                <p class="eyebrow">Breathing timer</p>
+                <h2 id="breathing-title">A 2-minute reset you can start anytime.</h2>
+                <p>Use this short timer when schoolwork, exams, or social stress starts to feel too loud.</p>
+            </div>
+            <div class="timer-panel">
+                <div class="timer-circle" aria-label="2-minute breathing timer display">
+                    <svg viewBox="0 0 240 240" aria-hidden="true">
+                        <circle class="timer-track" cx="120" cy="120" r="104"></circle>
+                        <circle id="timer-progress" class="timer-progress" cx="120" cy="120" r="104"></circle>
+                    </svg>
+                    <div class="timer-center">
+                        <span id="breathing-time">2:00</span>
+                        <span id="breathing-status">Ready</span>
+                    </div>
+                </div>
+                <div class="timer-actions">
+                    <button id="start-timer" type="button">Start</button>
+                    <button id="pause-timer" type="button">Pause</button>
+                    <button id="reset-timer" type="button">Reset</button>
+                </div>
+                <p id="timer-message" class="timer-message">Start a two-minute reset whenever you need a quiet pause.</p>
+            </div>
+        </section>
+
+
+
+        <section id="journal" class="journal-section" aria-labelledby="journal-title">
+            <div class="journal-copy">
+                <p class="eyebrow">Journal prompt</p>
+                <h2 id="journal-title">Write one small thought at a time.</h2>
+                <p>A short prompt can make reflection feel easier when a blank page feels too big.</p>
+            </div>
+            <div class="journal-panel">
+                <p class="prompt-label">Current prompt</p>
+                <p id="journal-prompt" class="journal-prompt">What is one thing that felt heavy today?</p>
+                <button id="new-prompt" class="journal-button" type="button">Get a Prompt</button>
+                <label class="journal-label" for="journal-entry">Your response</label>
+                <textarea id="journal-entry" class="journal-entry" rows="6" maxlength="280" placeholder="Write 1-2 sentences here..."></textarea>
+                <div class="journal-actions">
+                    <span id="journal-count">0 / 280</span>
+                    <div class="journal-action-buttons">
+                        <button id="save-entry" class="save-button" type="button">Save Entry</button>
+                        <button id="clear-journal" class="clear-button" type="button">Clear</button>
+                    </div>
+                </div>
+                <p id="journal-feedback" class="journal-feedback" aria-live="polite"></p>
+                <div class="saved-entries" aria-live="polite">
+                    <div class="saved-entries-header">
+                        <h3>Saved entries</h3>
+                        <span id="entry-total">0 saved</span>
+                    </div>
+                    <div id="entries-list" class="entries-list">
+                        <p class="empty-entries">No saved entries yet.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="support-grid">
+            <article id="peer-support" class="support-card peer">
+                <p class="eyebrow">Anonymous peer support</p>
+                <h2>Share without a public identity.</h2>
+                <p>The peer space should feel low-pressure: no popularity rankings, no forced profiles, and clear rules for respectful encouragement.</p>
+            </article>
+            <article id="help" class="support-card help">
+                <p class="eyebrow warm">Find help</p>
+                <h2>Know when to reach a real person.</h2>
+                <p>This section can later include school counseling office details, trusted contacts, and urgent support pathways.</p>
+            </article>
+        </section>
+
+        <section class="flow-section" aria-labelledby="flow-title">
+            <p class="eyebrow">Prototype flow</p>
+            <h2 id="flow-title">From quick check-in to safer support.</h2>
+            <div class="flow-grid">
+                <div><span>01</span><p>Check in quickly</p></div>
+                <div><span>02</span><p>Get a matching tool</p></div>
+                <div><span>03</span><p>Read peer encouragement</p></div>
+                <div><span>04</span><p>Find professional help</p></div>
+            </div>
+        </section>
+
+        <footer class="site-footer">
+            <p>CalmSpace is a school project prototype, not a replacement for professional mental health care.</p>
+        </footer>
+    </main>
+    <script src="script.js"></script>
+</body>
+</html>
